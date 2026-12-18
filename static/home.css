@@ -35,7 +35,7 @@
   --edge: #303f39;
 }
 * { box-sizing: border-box; }
-[hidden],html:not(.js) :is(.settings button,.tools,.cite,.card-controls) { display: none !important; }
+[hidden],html:not(.js) :is(.settings button,.tools,.cite) { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 20px); }
 html:has(dialog[open]) { overflow: hidden; }
 body {
@@ -152,8 +152,8 @@ html[lang=zh-CN] .talks h3 { letter-spacing: 0; }
 .tools { gap: 21px; font-size: 14px; font-weight: 490; color: var(--sub); }
 .pager { gap: 5px; font-variant-numeric: tabular-nums; font-size: 13px; }
 .pager button { width: 34px; height: 34px; }
-.pager button:disabled,.card-controls button:disabled { cursor: default; opacity: .35; background: none; }
-.previous svg,.previous-card svg { transform: rotate(180deg); }
+.pager button:disabled { cursor: default; opacity: .35; background: none; }
+.previous svg { transform: rotate(180deg); }
 #lookup { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--edge); }
 #lookup input { flex: 1; min-width: 0; outline: none; }
 #lookup input::-webkit-search-cancel-button { display: none; }
@@ -194,43 +194,34 @@ article {
 .empty { padding-block: 26px; }
 .empty button { color: var(--accent); text-decoration: underline; }
 
-/* The selection stays on one row. Touch and trackpad scrolling work without scripts. */
 .page-end { display: flex; justify-content: flex-end; }
 .page-end .pager { margin: 12px -6px 0 0; color: var(--sub); }
+
+/* Selected papers */
 #selected { margin-top: 34px; }
-.selected-bar,.card-controls { display: flex; align-items: center; }
-.selected-bar { justify-content: space-between; margin-bottom: 19px; }
-.card-controls { gap: 6px; margin-right: -8px; }
 #cards {
-  --gap: 18px;
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
-  gap: var(--gap);
-  overflow-x: auto;
+  grid-template-columns: repeat(3,minmax(0,278px));
+  grid-auto-rows: 1fr;
+  justify-content: space-between;
+  gap: 22px 18px;
+  margin-top: 19px;
   list-style: none;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  overscroll-behavior-x: contain;
 }
-.js #cards { scrollbar-width: none; }
-.js #cards::-webkit-scrollbar { display: none; }
-#cards li { scroll-snap-align: start; }
 #cards a {
   display: block;
   height: 100%;
   border: 1px solid var(--edge);
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
   background: var(--paper);
 }
 #cards a:hover { border-color: var(--accent); }
-#cards a:focus-visible { outline-offset: -3px; }
-#cards img { display: block; width: 100%; aspect-ratio: 2; padding: 13px; background: white; object-fit: contain; border-bottom: 1px solid var(--edge); }
-#cards h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 17px 6px; }
+#cards img { display: block; width: 100%; height: 120px; padding: 10px; background: white; object-fit: contain; border-bottom: 1px solid var(--edge); }
+#cards h3 { display: flex; align-items: center; gap: 7px; margin: 13px 14px 5px; font-size: 17px; }
 #cards small { color: var(--accent); font-size: 12px; font-weight: 520; letter-spacing: 0; white-space: nowrap; }
-#cards svg { margin-left: auto; width: 17px; height: 17px; color: var(--accent); }
-#cards p { font-size: 14px; line-height: 1.5; color: var(--sub); margin: 0 17px 18px; text-wrap: pretty; }
+#cards svg { margin-left: auto; width: 16px; height: 16px; color: var(--accent); }
+#cards p { font-size: 14px; line-height: 1.45; color: var(--sub); margin: 0 14px 15px; text-wrap: pretty; }
 
 /* Contributions and talks */
 #open-source,#talks { margin-top: 49px; }
@@ -278,6 +269,11 @@ dialog pre { max-height: 48vh; white-space: pre-wrap; overflow-wrap: anywhere; o
   .projects { gap: 4%; }
 }
 @media (max-width: 850px) {
+  #cards { gap: 16px 12px; }
+  #cards h3 { font-size: 16px; margin-inline: 11px; gap: 5px; }
+  #cards p { font-size: 13.5px; margin-inline: 11px; }
+  #cards small { font-size: 11px; }
+  #cards img { height: 108px; padding: 8px; }
   .paper-heading { display: contents; }
   .section-bar { flex-wrap: wrap; }
   .legend { order: 1; width: 100%; margin-top: 6px; }
@@ -287,7 +283,6 @@ dialog pre { max-height: 48vh; white-space: pre-wrap; overflow-wrap: anywhere; o
 @media (max-width: 759px) {
   :root { --header: 56px; }
   .wrap { width: calc(100% - 46px); }
-  #cards { --gap: 14px; grid-auto-columns: calc((100% - var(--gap)) / 2); }
   nav { gap: 17px; font-size: 13px; }
   #news { display: block; margin-bottom: 32px; }
   #news ul { margin-top: 14px; gap: 11px; }
@@ -302,6 +297,9 @@ dialog pre { max-height: 48vh; white-space: pre-wrap; overflow-wrap: anywhere; o
   #open-source,#talks { margin-top: 42px; }
   .paper-links { gap: 8px 15px; }
   .tools { gap: 14px; }
+}
+@media (max-width: 710px) {
+  #cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 680px) {
   #news li { grid-template-columns: 79px 1fr; }
@@ -354,7 +352,11 @@ dialog pre { max-height: 48vh; white-space: pre-wrap; overflow-wrap: anywhere; o
   .original { padding: 4px; }
 }
 @media (max-width: 540px) {
-  #cards { grid-auto-columns: 86%; }
+  #cards { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 13px; }
+  #cards a { display: grid; grid-template-columns: 32% 1fr; align-content: center; }
+  #cards img { grid-row: 1 / 3; height: 100%; min-height: 92px; padding: 5px; border: none; border-right: 1px solid var(--edge); }
+  #cards h3 { margin-block: 10px 4px; flex-wrap: wrap; }
+  #cards p { margin-bottom: 11px; }
   .tools .pager { gap: 1px; font-size: 12px; }
   .tools .pager button { width: 30px; }
   .venue { font-size: 12.5px; }
@@ -368,6 +370,9 @@ dialog pre { max-height: 48vh; white-space: pre-wrap; overflow-wrap: anywhere; o
   .section-bar { padding-bottom: 6px; }
 }
 @media (max-width: 375px) {
+  #cards h3 { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px; }
+  #cards svg { grid-column: 2; grid-row: 1; }
+  #cards small { grid-column: 1 / -1; }
   .social a svg { display: none; }
   .legend { column-gap: 9px; font-size: 12px; }
   .tools .pager span { display: none; }
@@ -377,5 +382,5 @@ dialog pre { max-height: 48vh; white-space: pre-wrap; overflow-wrap: anywhere; o
   footer { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html,#cards { scroll-behavior: auto; }
+  html { scroll-behavior: auto; }
 }

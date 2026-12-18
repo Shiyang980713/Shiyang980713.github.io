@@ -113,7 +113,8 @@
       contents.scrollTop = 0;
     };
     return normalize([paper.id, paper.dataset.alias, paper.querySelector('h3').textContent, line.dataset.names,
-      paper.querySelector('.venue').textContent, paper.querySelector('h3 a').href].join(' '));
+      paper.querySelector('.venue').textContent, paper.querySelector('.paper-links a').textContent,
+      paper.querySelector('h3 a').href].join(' '));
   });
 
   const section = find('#publications');
@@ -182,23 +183,6 @@
     if (e.key === 'Escape' && !query.value) lookup.querySelector('button').click();
   };
   find('.empty button').onclick = () => {query.value = ''; filter(); query.focus();};
-
-  const cards = find('#cards');
-  const back = find('.previous-card');
-  const forward = find('.next-card');
-  function updateCards() {
-    back.disabled = cards.scrollLeft <= 1;
-    forward.disabled = cards.scrollLeft + cards.clientWidth >= cards.scrollWidth - 1;
-  }
-  function stepCards(direction) {
-    const step = cards.children[1].offsetLeft - cards.children[0].offsetLeft;
-    cards.scrollBy({left: direction * step});
-  }
-  back.onclick = () => stepCards(-1);
-  forward.onclick = () => stepCards(1);
-  cards.addEventListener('scroll', updateCards, {passive: true});
-  window.addEventListener('resize', updateCards);
-  updateCards();
 
   function setCurrent() {
     header.classList.toggle('scrolled', window.scrollY > 16);

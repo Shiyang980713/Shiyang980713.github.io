@@ -16,8 +16,6 @@ en:
   bio: I build AI agents for scientific discovery. I study how long-term memory and language model post-training help agents learn from experiments, revise their hypotheses and decide what to test next.
   email: Email
   selected: Selected
-  previous_card: Previous selected paper
-  next_card: Next selected paper
   previous: Previous page
   next: Next page
   search: Search publications
@@ -29,6 +27,7 @@ en:
   core: Core author
   corresponding: Corresponding author
   paper: Paper
+  report: Technical report
   code: Code
   copy: Copy BibTeX
   copied: Copied
@@ -59,8 +58,6 @@ zh:
   bio: 我研究面向科学发现的智能体，重点关注长期记忆和大语言模型后训练。我尤其想知道，当实验结果与预期不符时，智能体如何利用以往的经验修正假设、设计下一次实验。
   email: 邮箱
   selected: 代表作
-  previous_card: 上一篇代表作
-  next_card: 下一篇代表作
   previous: 上一页
   next: 下一页
   search: 搜索论文
@@ -72,6 +69,7 @@ zh:
   core: 核心贡献
   corresponding: 通讯作者
   paper: 论文
+  report: 技术报告
   code: 代码
   copy: 复制 BibTeX
   copied: 已复制
@@ -96,8 +94,8 @@ news:
     en: We introduced [Sage-Taiyi](https://arxiv.org/abs/2611.12762), a system that revises its research plans as evidence changes.
     zh: 我们发布了 [Sage-Taiyi](https://arxiv.org/abs/2611.12762)，让智能体根据新证据调整研究计划。
   - month: "2026-10"
-    en: We released the [Sage-A1.5 model weights](https://huggingface.co/InternScience/Sage-A1.5) on Hugging Face.
-    zh: 我们在 Hugging Face 上开放了 [Sage-A1.5 模型权重](https://huggingface.co/InternScience/Sage-A1.5)。
+    en: We released the [Sage-A1.5 technical report](https://arxiv.org/pdf/2610.28578) and [model weights](https://huggingface.co/InternScience/Sage-A1.5).
+    zh: 我们发布了 [Sage-A1.5 技术报告](https://arxiv.org/pdf/2610.28578)，并开放了[模型权重](https://huggingface.co/InternScience/Sage-A1.5)。
 
 projects:
   - name: SageAgent

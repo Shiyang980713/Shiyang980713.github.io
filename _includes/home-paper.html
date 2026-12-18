@@ -22,7 +22,11 @@
       {% capture author %}<strong>Shiyang Feng{% if paper.role %}<sup title="{{ t[paper.role] }}" aria-label="{{ t[paper.role] }}">{% if paper.role == 'core' %}*{% else %}†{% endif %}</sup>{% endif %}</strong>{% endcapture %}
       <p class="authors" lang="en" data-names="{{ paper.authors | escape }}">{{ paper.authors | escape | replace: 'Shiyang Feng', author }}</p>
       <div class="paper-links">
-        <a href="{{ link }}" title="{{ t.paper }}" aria-label="{{ t.paper }}"><svg aria-hidden="true"><use href="#file"/></svg><span>{{ t.paper }}</span></a>
+        {% if paper.technical_report %}
+          <a href="{{ pdf }}"><svg aria-hidden="true"><use href="#file"/></svg><span>{{ t.report }}</span></a>
+        {% else %}
+          <a href="{{ link }}"><svg aria-hidden="true"><use href="#file"/></svg><span>{{ t.paper }}</span></a>
+        {% endif %}
         {% if paper.code %}<a href="{{ paper.code }}" title="{{ t.code }}" aria-label="{{ t.code }}"><svg aria-hidden="true"><use href="#github"/></svg><span>{{ t.code }}</span></a>{% endif %}
         <button class="cite" aria-haspopup="dialog" title="BibTeX" aria-label="BibTeX"><svg aria-hidden="true"><use href="#quote"/></svg><span>BibTeX</span></button>
       </div>

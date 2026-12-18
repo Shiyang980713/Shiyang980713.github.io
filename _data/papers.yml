@@ -10,7 +10,7 @@
   featured: 3
   card:
     name: MLExpert
-    en: "A model that designs, runs and refines machine learning experiments."
+    en: "Designing and running machine learning experiments."
     zh: "通过编写代码和分析运行结果，逐步改进机器学习实验。"
   figure:
     number: 2
@@ -31,7 +31,7 @@
   featured: 2
   card:
     name: LongHarness
-    en: "Tracking evidence across documents spanning 100 million tokens."
+    en: "Tracking evidence across 100 million tokens of text."
     zh: "在一亿词元的文档中追踪证据，持续修正研究结论。"
   role: corresponding
   figure:
@@ -72,11 +72,12 @@
   arxiv: "2611.08908"
 
 - id: sage-a15
+  technical_report: true
   published: "2026-10-20"
   featured: 4
   card:
     name: Sage-A1.5
-    en: "Combining search, coding and verification for scientific exploration."
+    en: "How agents combine search, coding and verification."
     zh: "结合检索、编程和验证能力，探索科学问题。"
   role: core
   figure:
@@ -220,7 +221,7 @@
   featured: 6
   card:
     name: Sci-CoE
-    en: "Training models to solve scientific problems and check each other’s reasoning."
+    en: "Models that solve problems and check each other’s reasoning."
     zh: "让模型协同解答科学问题，互相检验推理过程。"
   role: corresponding
   figure:
@@ -239,7 +240,7 @@
   featured: 1
   card:
     name: InternAgent-1.5
-    en: "An agent that proposes hypotheses and tests them through experiments."
+    en: "An agent that proposes and tests scientific hypotheses."
     zh: "让智能体提出假设、设计实验，并根据实验结果修正假设。"
   role: core
   figure:

@@ -119,16 +119,10 @@
     </section>
 
     <section id="selected" aria-labelledby="selected-heading">
-      <div class="selected-bar">
-        <h2 id="selected-heading">{{ t.selected }}</h2>
-        <div class="card-controls">
-          <button class="icon-btn previous-card" aria-label="{{ t.previous_card }}" aria-controls="cards"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-          <button class="icon-btn next-card" aria-label="{{ t.next_card }}" aria-controls="cards"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-        </div>
-      </div>
+      <h2 id="selected-heading">{{ t.selected }}</h2>
       <ul id="cards">
         {% assign featured = papers | where_exp: 'paper', 'paper.featured' | sort: 'featured' %}
-        {% for paper in featured %}
+        {% for paper in featured limit: 6 %}
           {% assign link = paper.url %}
           {% if paper.arxiv %}{% assign link = 'https://arxiv.org/abs/' | append: paper.arxiv %}{% endif %}
           <li>
@@ -136,7 +130,11 @@
               <img loading="lazy" src="{{ '/static/figures/' | append: paper.id | append: '-thumb.jpg' | relative_url }}" alt="">
               <h3 lang="en">
                 {{ paper.card.name }}
-                {% if paper.accepted %}<small>{{ paper.venue }} {{ paper.year }}</small>{% endif %}
+                {% if paper.technical_report %}
+                  <small lang="{{ page.lang }}">{{ t.report }}</small>
+                {% elsif paper.accepted %}
+                  <small>{{ paper.venue }} {{ paper.year }}</small>
+                {% endif %}
                 <svg aria-hidden="true"><use href="#external"/></svg>
               </h3>
               <p>{{ paper.card[page.lang] }}</p>
