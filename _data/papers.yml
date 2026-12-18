@@ -74,7 +74,7 @@
 - id: sage-a15
   technical_report: true
   published: "2026-10-20"
-  featured: 4
+  featured: 1
   card:
     name: Sage-A1.5
     en: "How agents combine search, coding and verification."
@@ -237,7 +237,7 @@
 
 - id: internagent-15
   published: "2026-02-09"
-  featured: 1
+  featured: 4
   card:
     name: InternAgent-1.5
     en: "An agent that proposes and tests scientific hypotheses."
