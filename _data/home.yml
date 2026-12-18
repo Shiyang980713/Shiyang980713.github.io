@@ -1,0 +1,143 @@
+en:
+  name: Shiyang Feng
+  other_name: 冯世阳
+  switch: 中文
+  switch_url: /zh/
+  skip: Skip to content
+  menu: Menu
+  about: About
+  news: News
+  publications: Publications
+  projects: Open source
+  talks: Invited talks
+  lab: Shanghai AI Laboratory
+  intro: "I’m a researcher at "
+  degree: I received my Ph.D. from Fudan University in 2025.
+  bio: I build AI agents for scientific discovery. I study how long-term memory and language model post-training help agents learn from experiments, revise their hypotheses and decide what to test next.
+  email: Email
+  selected: Selected
+  previous_card: Previous selected paper
+  next_card: Next selected paper
+  previous: Previous page
+  next: Next page
+  search: Search publications
+  placeholder: Search by title, author, venue or year
+  empty: No publications match your search.
+  clear: Clear search
+  authors: Show all authors
+  fewer: Show fewer
+  core: Core author
+  corresponding: Corresponding author
+  paper: Paper
+  code: Code
+  copy: Copy BibTeX
+  copied: Copied
+  manual: Select and copy the citation below.
+  close: Close
+  toggle_theme: Toggle dark mode
+  back: Back to top
+  figure: Figure
+  enlarge: Enlarge figure
+  source: View in paper
+  contributions: Contributions
+  weights: A-series weights on Hugging Face
+zh:
+  name: 冯世阳
+  other_name: Shiyang Feng
+  switch: English
+  switch_url: /
+  skip: 跳到正文
+  menu: 导航
+  about: 简介
+  news: 近况
+  publications: 论文
+  projects: 开源项目
+  talks: 受邀报告
+  lab: 上海人工智能实验室
+  intro: 我是
+  degree: 2025 年，我在复旦大学获得博士学位。
+  bio: 我研究面向科学发现的智能体，重点关注长期记忆和大语言模型后训练。我尤其想知道，当实验结果与预期不符时，智能体如何利用以往的经验修正假设、设计下一次实验。
+  email: 邮箱
+  selected: 代表作
+  previous_card: 上一篇代表作
+  next_card: 下一篇代表作
+  previous: 上一页
+  next: 下一页
+  search: 搜索论文
+  placeholder: 搜索标题、作者、会议或年份
+  empty: 没有找到匹配的论文。
+  clear: 清空搜索
+  authors: 展开全部作者
+  fewer: 收起
+  core: 核心贡献
+  corresponding: 通讯作者
+  paper: 论文
+  code: 代码
+  copy: 复制 BibTeX
+  copied: 已复制
+  manual: 请选中下方引文并复制。
+  close: 关闭
+  toggle_theme: 切换深色模式
+  back: 返回顶部
+  figure: 图
+  enlarge: 放大图片
+  source: 在原文中查看
+  contributions: 贡献记录
+  weights: A 系列模型权重（Hugging Face）
+
+news:
+  - month: "2026-12"
+    en: Two of our papers, [LongHarness](#longharness) and [MLExpert](#mlexpert), were accepted at ICLR 2027.
+    zh: 我们的两篇论文 [LongHarness](#longharness) 和 [MLExpert](#mlexpert) 被 ICLR 2027 接收。
+  - month: "2026-12"
+    en: I spoke about post-training scientific agents at [ModelScope DevCon](https://modelscope.cn/DevCon2026).
+    zh: 我在[魔搭开发者大会](https://modelscope.cn/DevCon2026)分享了 Sage-A 系列模型的后训练方法。
+  - month: "2026-11"
+    en: We introduced [Sage-Taiyi](https://arxiv.org/abs/2611.12762), a system that revises its research plans as evidence changes.
+    zh: 我们发布了 [Sage-Taiyi](https://arxiv.org/abs/2611.12762)，让智能体根据新证据调整研究计划。
+  - month: "2026-10"
+    en: We released the [Sage-A1.5 model weights](https://huggingface.co/InternScience/Sage-A1.5) on Hugging Face.
+    zh: 我们在 Hugging Face 上开放了 [Sage-A1.5 模型权重](https://huggingface.co/InternScience/Sage-A1.5)。
+
+projects:
+  - name: SageAgent
+    url: https://github.com/InternScience/SageAgent
+    commits: https://github.com/InternScience/SageAgent/commits?author=Shiyang980713
+    en: Worked on agent coordination and experiment tracking in InternAgent, and added OpenRouter support.
+    zh: 参与开发 InternAgent 的多智能体协作与实验记录功能，并接入 OpenRouter。
+  - name: MLEvolve
+    url: https://github.com/InternScience/MLEvolve
+    commits: https://github.com/InternScience/MLEvolve/commit/2280898355ab38d45f02f90ecca2e57e9db45dfa
+    en: Co-authored the paper on automated ML algorithm discovery and updated the README.
+    zh: 参与机器学习算法自动发现研究，合著论文并更新项目文档。
+  - name: SurveyForge
+    url: https://github.com/InternScience/SurveyForge
+    commits: https://github.com/InternScience/SurveyForge/commits?author=Shiyang980713
+    en: Co-developed a system for writing literature reviews and contributed to its documentation.
+    zh: 参与研发自动撰写文献综述的系统，并完善项目文档。
+
+models:
+  - name: Sage-A1.5
+    url: https://huggingface.co/InternScience/Sage-A1.5
+  - name: Agents-A1
+    url: https://huggingface.co/InternScience/Agents-A1
+  - name: Agents-A1-4B
+    url: https://huggingface.co/InternScience/Agents-A1-4B
+
+talks:
+  - date: "2026-12-12"
+    url: https://modelscope.cn/DevCon2026
+    en:
+      event: ModelScope DevCon 2026
+      title: Post-training the Sage-A Models for Scientific Discovery
+    zh:
+      event: 2026 魔搭开发者大会
+      title: Sage-A 系列模型：面向科学研究的智能体基座模型后训练
+  - date: "2026-06-28"
+    url: https://ccmas.cc/topics.html
+    en:
+      event: CCMAS 2026
+      title: An Agent Framework for Long-Horizon Autonomous Scientific Research
+    zh:
+      event: CCF 多智能体系统会议（CCMAS 2026）
+      title: 面向长周期自主科学研究的智能体框架

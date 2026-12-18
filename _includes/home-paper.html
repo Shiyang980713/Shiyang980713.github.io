@@ -1,0 +1,53 @@
+{% if paper.arxiv %}
+  {% assign link = 'https://arxiv.org/abs/' | append: paper.arxiv %}
+  {% assign pdf = 'https://arxiv.org/pdf/' | append: paper.arxiv %}
+{% else %}
+  {% assign link = paper.url %}
+  {% assign pdf = paper.url | split: '/' | last | prepend: 'https://aclanthology.org/' | append: '.pdf' %}
+{% endif %}
+<article id="{{ paper.id }}"{% if paper.alias %} data-alias="{{ paper.alias | escape }}"{% endif %}>
+  <div class="paper-body">
+    <div class="venue">
+      {% if paper.accepted %}
+        <span lang="en">{{ paper.venue }} {{ paper.year }}</span>
+      {% else %}
+        {% assign month = paper.published | slice: 0, 7 %}
+        {% assign when = month | append: '-01' %}
+        <span lang="en">{{ paper.venue | default: 'arXiv' }}</span>
+        <time datetime="{{ month }}">{% if zh %}{{ when | date: "%Y 年 %-m 月" }}{% else %}{{ when | date: "%b %Y" }}{% endif %}</time>
+      {% endif %}
+    </div>
+    <h3 lang="en"><a href="{{ link }}">{{ paper.title | escape }}</a></h3>
+    <div class="paper-meta">
+      {% capture author %}<strong>Shiyang Feng{% if paper.role %}<sup title="{{ t[paper.role] }}" aria-label="{{ t[paper.role] }}">{% if paper.role == 'core' %}*{% else %}†{% endif %}</sup>{% endif %}</strong>{% endcapture %}
+      <p class="authors" lang="en" data-names="{{ paper.authors | escape }}">{{ paper.authors | escape | replace: 'Shiyang Feng', author }}</p>
+      <div class="paper-links">
+        <a href="{{ link }}" title="{{ t.paper }}" aria-label="{{ t.paper }}"><svg aria-hidden="true"><use href="#file"/></svg><span>{{ t.paper }}</span></a>
+        {% if paper.code %}<a href="{{ paper.code }}" title="{{ t.code }}" aria-label="{{ t.code }}"><svg aria-hidden="true"><use href="#github"/></svg><span>{{ t.code }}</span></a>{% endif %}
+        <button class="cite" aria-haspopup="dialog" title="BibTeX" aria-label="BibTeX"><svg aria-hidden="true"><use href="#quote"/></svg><span>BibTeX</span></button>
+      </div>
+    </div>
+  </div>
+  {% assign figure = paper.figure %}
+  {% assign image = '/static/figures/' | append: paper.id %}
+  <a class="figure" href="{{ image | append: '.jpg' | relative_url }}" aria-haspopup="dialog"
+     data-source="{{ pdf }}#page={{ figure.page }}" data-number="{{ t.figure }} {{ figure.number }}"
+     aria-label="{{ t.enlarge }} · {{ figure[page.lang] | escape }}">
+    <img src="{{ image | append: '-thumb.jpg' | relative_url }}" loading="lazy" alt="{{ figure[page.lang] | escape }}">
+    <svg aria-hidden="true"><use href="#enlarge"/></svg>
+  </a>
+  {% assign authors = paper.authors | split: ', ' %}
+  {% assign first = authors | first | split: ' ' | last | downcase %}
+  <template>@{% if paper.proceedings %}inproceedings{% else %}misc{% endif %}&#123;{{ first }}{{ paper.year }}{{ paper.id | remove: '-' }},
+  title = &#123;&#123;{{ paper.version_title | default: paper.title | escape | replace: '–', '--' }}}},
+  author = { {{- authors | join: ' and ' | escape | replace: 'InternAgent Team', '&#123;InternAgent Team&#125;' -}} },
+  year = { {{- paper.year -}} },
+{% if paper.proceedings %}  booktitle = { {{- paper.proceedings | escape -}} },
+{% endif %}{% if paper.accepted %}  note = {Accepted},
+{% endif %}{% if paper.pages %}  pages = { {{- paper.pages -}} },
+{% endif %}{% if paper.doi %}  doi = { {{- paper.doi -}} },
+{% endif %}{% if paper.arxiv %}  eprint = { {{- paper.arxiv -}} },
+  archivePrefix = {arXiv},
+{% endif %}  url = { {{- link -}} }
+}</template>
+</article>

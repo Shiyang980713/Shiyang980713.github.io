@@ -1,0 +1,208 @@
+{% assign t = site.data.home[page.lang] %}
+{% assign papers = site.data.papers | sort: 'published' | reverse %}
+{% assign zh = false %}
+{% if page.lang == 'zh' %}{% assign zh = true %}{% endif %}
+<!doctype html>
+<html lang="{% if zh %}zh-CN{% else %}en{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ t.name }} | {{ t.lab }}</title>
+  <meta name="description" content="{{ t.bio | escape }}">
+  <link rel="icon" href="data:,">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}">
+  <link rel="alternate" hreflang="zh-CN" href="{{ '/zh/' | absolute_url }}">
+  <meta property="og:title" content="{{ t.name }} | {{ t.lab }}">
+  <meta property="og:description" content="{{ t.bio | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="profile">
+  <link rel="preload" href="{{ '/static/fonts/source-serif-4.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/static/fonts/geist.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/static/home.css' | relative_url }}">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <script defer src="{{ '/static/home.js' | relative_url }}"></script>
+</head>
+<body id="about">
+  {% include home-icons.html %}
+  <a class="skip" href="#intro">{{ t.skip }}</a>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <header>
+    <div class="wrap bar">
+      <nav id="nav" aria-label="{{ t.menu }}">
+        <a href="#about" aria-current="location">{{ t.about }}</a>
+        <a href="#news">{{ t.news }}</a>
+        <a href="#publications">{{ t.publications }}</a>
+        <a href="#selected">{{ t.selected }}</a>
+        <a href="#open-source">{{ t.projects }}</a>
+        <a href="#talks">{{ t.talks }}</a>
+      </nav>
+      <div class="settings">
+        <a class="language" href="{{ t.switch_url | relative_url }}" lang="{% if zh %}en{% else %}zh-CN{% endif %}">{{ t.switch }}</a>
+        <button class="icon-btn theme" aria-label="{{ t.toggle_theme }}" title="{{ t.toggle_theme }}">
+          <svg aria-hidden="true"><use href="#moon"/></svg>
+          <svg aria-hidden="true"><use href="#sun"/></svg>
+        </button>
+        <button class="icon-btn menu" aria-expanded="false" aria-controls="nav" aria-label="{{ t.menu }}">
+          <svg aria-hidden="true"><use href="#menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="intro" aria-labelledby="name">
+      <h1 id="name">{{ t.name }} <span lang="{% if zh %}en{% else %}zh-CN{% endif %}">{{ t.other_name }}</span></h1>
+      <div class="bio">
+        <p>{{ t.intro }}<a href="https://www.shlab.org.cn/">{{ t.lab }}</a>{% if zh %}的研究员。{% else %}. {% endif %}{{ t.degree }}</p>
+        <p>{{ t.bio }}</p>
+      </div>
+      <div class="social">
+        <a href="mailto:{{ site.author.email }}" title="{{ site.author.email }}"><svg aria-hidden="true"><use href="#mail"/></svg>{{ t.email }}</a>
+        <a href="{{ site.author.googlescholar }}"><svg aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
+        <a href="https://github.com/{{ site.author.github }}"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+      </div>
+    </section>
+
+    <section id="news" aria-labelledby="news-heading">
+      <h2 id="news-heading">{{ t.news }}</h2>
+      <ul>
+        {% for item in site.data.home.news %}
+          {% assign date = item.month | append: '-01' %}
+          <li>
+            <time datetime="{{ item.month }}">{% if zh %}{{ date | date: "%Y 年 %-m 月" }}{% else %}{{ date | date: "%b %Y" }}{% endif %}</time>
+            {{ item[page.lang] | markdownify }}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section id="publications" aria-labelledby="publications-heading">
+      <div class="section-bar">
+        <div class="paper-heading">
+          <h2 id="publications-heading">{{ t.publications }}</h2>
+          <p class="legend">
+            <span><b>*</b> {{ t.core }}</span>
+            <span><b>†</b> {{ t.corresponding }}</span>
+          </p>
+        </div>
+        <div class="tools">
+          {% capture pager %}<div class="pager" hidden>
+            <button class="previous icon-btn" aria-label="{{ t.previous }}"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span aria-live="polite" aria-atomic="true"></span>
+            <button class="next icon-btn" aria-label="{{ t.next }}"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>{% endcapture %}
+          {{ pager }}
+          <button class="icon-btn search" aria-label="{{ t.search }}" title="{{ t.search }}" aria-controls="lookup" aria-expanded="false">
+            <svg aria-hidden="true"><use href="#search"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="lookup" hidden>
+        <svg aria-hidden="true"><use href="#search"/></svg>
+        <input id="query" type="search" aria-label="{{ t.search }}" placeholder="{{ t.placeholder }}" autocomplete="off">
+        <output for="query" aria-live="polite"></output>
+        <button class="icon-btn" aria-label="{{ t.close }}"><svg aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <div class="listing" data-authors="{{ t.authors }}" data-fewer="{{ t.fewer }}">
+        {% for paper in papers %}
+          {% include home-paper.html %}
+        {% endfor %}
+      </div>
+      <p class="empty" hidden>{{ t.empty }} <button>{{ t.clear }}</button></p>
+      <div class="page-end">{{ pager }}</div>
+    </section>
+
+    <section id="selected" aria-labelledby="selected-heading">
+      <div class="selected-bar">
+        <h2 id="selected-heading">{{ t.selected }}</h2>
+        <div class="card-controls">
+          <button class="icon-btn previous-card" aria-label="{{ t.previous_card }}" aria-controls="cards"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="icon-btn next-card" aria-label="{{ t.next_card }}" aria-controls="cards"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <ul id="cards">
+        {% assign featured = papers | where_exp: 'paper', 'paper.featured' | sort: 'featured' %}
+        {% for paper in featured %}
+          {% assign link = paper.url %}
+          {% if paper.arxiv %}{% assign link = 'https://arxiv.org/abs/' | append: paper.arxiv %}{% endif %}
+          <li>
+            <a href="{{ link }}" title="{{ paper.title | escape }}">
+              <img loading="lazy" src="{{ '/static/figures/' | append: paper.id | append: '-thumb.jpg' | relative_url }}" alt="">
+              <h3 lang="en">
+                {{ paper.card.name }}
+                {% if paper.accepted %}<small>{{ paper.venue }} {{ paper.year }}</small>{% endif %}
+                <svg aria-hidden="true"><use href="#external"/></svg>
+              </h3>
+              <p>{{ paper.card[page.lang] }}</p>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section id="open-source" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">{{ t.projects }}</h2>
+      <ul class="projects">
+        {% for project in site.data.home.projects %}
+          <li>
+            <h3 lang="en"><a href="{{ project.url }}">{{ project.name }} <svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p>{{ project[page.lang] }}</p>
+            <a class="contributions" href="{{ project.commits }}">{{ t.contributions }}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="model-weights">
+        <h3>{{ t.weights }}</h3>
+        <ul lang="en">
+          {% for model in site.data.home.models %}
+            <li><a href="{{ model.url }}">{{ model.name }} <svg aria-hidden="true"><use href="#external"/></svg></a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section id="talks" aria-labelledby="talks-heading">
+      <h2 id="talks-heading">{{ t.talks }}</h2>
+      <ul class="talks">
+        {% for talk in site.data.home.talks %}
+          {% assign info = talk[page.lang] %}
+          <li>
+            <time datetime="{{ talk.date }}">{% if zh %}{{ talk.date | date: "%Y 年 %-m 月 %-d 日" }}{% else %}{{ talk.date | date: "%b %-d, %Y" }}{% endif %}</time>
+            <div>
+              <h3>{{ info.title }}</h3>
+              <a href="{{ talk.url }}">{{ info.event }} <svg aria-hidden="true"><use href="#external"/></svg></a>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a href="mailto:{{ site.author.email }}" title="{{ site.author.email }}"><svg aria-hidden="true"><use href="#mail"/></svg>{{ site.author.email }}</a>
+    <a href="#about">{{ t.back }} <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+  <dialog id="citation" aria-labelledby="bib-title">
+    <div class="dialog-bar">
+      <h2 id="bib-title">BibTeX</h2>
+      <form method="dialog"><button class="icon-btn" aria-label="{{ t.close }}"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+    </div>
+    <pre tabindex="0" lang="en"></pre>
+    <button class="copy" data-success="{{ t.copied }}" data-manual="{{ t.manual }}" aria-live="polite">{{ t.copy }}</button>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="figure-caption">
+    <div class="dialog-bar">
+      <h2 id="figure-caption"></h2>
+      <form method="dialog"><button class="icon-btn" aria-label="{{ t.close }}"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+    </div>
+    <a class="original" aria-label="{{ t.enlarge }}"><img alt=""></a>
+    <a class="source">{{ t.source }} <svg aria-hidden="true"><use href="#external"/></svg></a>
+  </dialog>
+</body>
+</html>
